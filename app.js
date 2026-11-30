@@ -11,7 +11,7 @@ viewTitleEl.addEventListener('click', function(e) {
 });
 const viewTitleMap = {
   books: 'Books', projects: 'Work', essays: 'Essays', now: 'Now',
-  contact: 'Contact', about: 'About', music: 'Music', links: 'Links',
+  contact: 'Contact', about: 'About', links: 'Resources',
   thoughts: 'Thoughts', colophon: 'Colophon', shortcuts: 'Shortcuts',
   moon: 'Moon', konami: '✦'
 };
@@ -178,7 +178,7 @@ document.addEventListener('keydown', function(e) {
   const shortcuts = {
     '1': 'now', '2': 'projects', '3': 'about',
     '4': 'essays', '5': 'thoughts', '6': 'books',
-    '7': 'music', '8': 'links',
+    '7': 'links',
     c: 'contact', m: 'moon'
   };
   const view = shortcuts[e.key.toLowerCase()];

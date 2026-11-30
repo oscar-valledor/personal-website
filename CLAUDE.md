@@ -108,8 +108,8 @@ The `openView(name)` function acts as a toggle — calling it with the already-a
 | Thoughts | Nav / key `5` | `thoughts.json` | Numbered, separated by `<hr>` |
 | Blog | _hidden_ | `blog.json` | Oscar's own writing; links to standalone HTML pages in `blog/`. **Currently hidden** — see Blog section below |
 | Books | Nav / key `6` | `books.json` | Sections: "Currently reading" + read list |
-| Music | Nav / key `7` | `music.json` | Sections: "Playlists" + "Albums" |
-| Links | Nav / key `8` | Hardcoded HTML | — |
+| Music | _hidden_ | `music.json` | Sections: "Playlists" + "Albums". **Currently hidden** — see Add music below |
+| Resources | Nav / key `7` | Hardcoded HTML | Internal view name stays `links` (`#links-view`, `?view=links`); only the label reads "Resources" |
 | Contact | Nav / key `C` | Hardcoded HTML | Email obfuscated via JS |
 | Colophon | Click `©` | Hardcoded HTML | — |
 | Shortcuts | Key `?` | Hardcoded HTML | — |
@@ -304,7 +304,7 @@ Every view has a `.view-footer` with a short poetic label on the left and a "Clo
 | Blog | "First person." |
 | Books | Count of books read |
 | Music | "Worth listening to." |
-| Links | "Worth bookmarking." |
+| Resources | "Worth bookmarking." |
 | Contact | "Get in touch." |
 | Shortcuts | "Keyboard shortcuts" |
 
@@ -468,11 +468,13 @@ Edit `projects.json`. Fields:
 
 ### Add music
 
+**Music is currently hidden from the live site** (2026-11-30). `music.json`, `loadMusic`/`renderMusic`, the `#music-view` overlay and its CSS remain; only the links are removed. To re-enable: (1) restore `<a href="#" data-view="music">Music</a>` in `.site-nav` before Resources, (2) re-add `music: 'Music'` to `viewTitleMap`, (3) put Music back on key `7` and move Resources to `8` in both the `shortcuts` object and the shortcuts panel, so nav counters and keys stay aligned.
+
 Edit `music.json`. Two arrays: `playlists` (title + url) and `albums` (title + artist + url). All URLs should be Spotify links.
 
-### Add a link
+### Add a resource
 
-The Links view is **hardcoded in HTML** inside `index.html` — edit the `#links-view` section directly. (A stale `links.json` used to exist alongside it; it was deleted after drifting out of sync. If the view ever becomes data-driven, recreate the JSON from the current HTML and follow the JSON-driven view pattern.)
+The Resources view (internal name `links`) is **hardcoded in HTML** inside `index.html` — edit the `#links-view` section directly. (A stale `links.json` used to exist alongside it; it was deleted after drifting out of sync. If the view ever becomes data-driven, recreate the JSON from the current HTML and follow the JSON-driven view pattern.)
 
 ---
 
