@@ -271,7 +271,7 @@ function createMorph(canvas, stageEl) {
 
 try {
   createMorph(document.getElementById('brain-morph'), document.getElementById('morph-stage'));
-} catch (err) {
+} catch {
   // No WebGL: drop the canvas, keep the caption as a static diagram.
   document.getElementById('brain-morph').remove();
   document.getElementById('morph-stage').textContent = 'drop — file — connect — compound';
