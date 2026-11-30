@@ -48,7 +48,8 @@ function parseItems(xml) {
     const bookId = getTag(block, 'book_id');
     const rating = parseInt(getTag(block, 'user_rating')) || 0;
 
-    if (title && author && bookId) {
+    // book_id is the only feed value that becomes a URL — accept digits only
+    if (title && author && /^\d+$/.test(bookId)) {
       items.push({
         title,
         author,

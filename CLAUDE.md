@@ -508,6 +508,9 @@ The Resources view (internal name `links`) is **hardcoded in HTML** inside `inde
 - CSP meta tag restricts scripts, styles, images, and connections on every page (`frame-ancestors` is ignored in `<meta>` CSPs, so it is deliberately not declared — GitHub Pages can't send headers)
 - Email is assembled at runtime from reversed string halves — the address never appears as a literal or regex-matchable string in the source
 - `.gitignore` blocks `.DS_Store`, `.env`, `.env.*`, `node_modules/`, `*.log`, `.claude/settings.local.json`, `*.draft.md`
+- `sync-books.js` treats the Goodreads RSS as untrusted: `book_id` must be digits before it becomes a URL; titles/authors only ever reach the DOM via `textContent`. Keep every renderer on `textContent` + `createElement` — `innerHTML` is used only to clear lists
+- **GitHub setting (not in the repo):** default `GITHUB_TOKEN` permission is *read* (set 2026-11-30). `sync-books.yml` declares `contents: write` itself; any new workflow that needs write must declare it too
+- DNS (Cloudflare, DNS-only, not proxied): apex A records + `www` CNAME → GitHub Pages, no wildcard. The custom domain is **not verified** in GitHub (Settings → Pages) — verifying it (a `_github-pages-challenge-oscar-valledor` TXT record) prevents takeover if Pages is ever unpublished while DNS still points at GitHub
 
 When adding new external resources (APIs, CDNs), update the CSP `content` attribute in `index.html`, `404.html`, and every HTML file under `essays/`.
 
