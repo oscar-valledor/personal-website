@@ -12,7 +12,7 @@ viewTitleEl.addEventListener('click', function(e) {
 const viewTitleMap = {
   books: 'Books', projects: 'Work', essays: 'Essays', now: 'Now',
   contact: 'Contact', about: 'About', links: 'Resources',
-  thoughts: 'Thoughts', colophon: 'Colophon', shortcuts: 'Shortcuts',
+  thoughts: 'Thoughts', shortcuts: 'Shortcuts',
   moon: 'Moon', konami: '✦'
 };
 

@@ -111,7 +111,7 @@ The `openView(name)` function acts as a toggle — calling it with the already-a
 | Music | _hidden_ | `music.json` | Sections: "Playlists" + "Albums". **Currently hidden** — see Add music below |
 | Resources | Nav / key `7` | Hardcoded HTML | Internal view name stays `links` (`#links-view`, `?view=links`); only the label reads "Resources" |
 | Contact | Nav / key `C` | Hardcoded HTML | Email obfuscated via JS |
-| Colophon | Click `©` | Hardcoded HTML | — |
+| Colophon | _hidden_ | Hardcoded HTML | **Currently hidden** (2026-11-30): `©` is a plain `<span class="copyright">`, and `colophon` is out of `viewTitleMap`. Overlay + CSS remain. To re-enable, make `©` an `<a href="#" data-view="colophon" class="copyright">` again and re-add `colophon: 'Colophon'` to `viewTitleMap` |
 | Shortcuts | Key `?` | Hardcoded HTML | — |
 | Moon | Key `M` | Calculated | Moon phase algorithm |
 | Konami | ↑↑↓↓←→←→BA | Hardcoded HTML | Easter egg |
